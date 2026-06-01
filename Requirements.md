@@ -16,6 +16,13 @@ This is where the requirements are more organizedly laid out to aid in facilitat
 * **S4** - songs must always have a title for the notekeeper to display
 * **S5** - when a song is recognized by the notekeeper, an audio snipped of said song shall be played, dependent on if that information is included for the recognized song within the songbook
 
-# PERFORMANCE
+# PERFORMANCE, DEVICE & PROJECT
 * **P1** - program shall not take more than 100ms to have a single note sample for the notekeeper when being ran on a raspberry pi zero 2w
 * **P2** - external variables and songbook songs must be loaded before the program readies its execution, as to not bog down processing time during main functionalities
+* **P3** - project must be able to have a service installed on its host machine where the program automatically starts on boot
+* **P4** - project must be able to generate an os image where the service, program and i2c microphone firmware configurations are already installed
+
+# DISPLAY
+* **D1** - program must display on the 16 segment display the 3 most recent notes on the top row, alongside a signalizer for current state, and the most recent song name on the bottom. 
+* **D2** - if no song was played, display "Ocarina🎵Listener" instead of a song title. 
+* **D3** - if less than three notes were played, still keep signalizer on columns 14-16.
