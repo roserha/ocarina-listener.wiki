@@ -46,3 +46,12 @@ BBLAYERS ?= " \
 This just adds the layers to `BBLAYERS` for BitBake.
 
 5. When everything is done, run `bitbake rpi-test-image`.
+
+# Chapter 3: Burning into SD Card
+
+After the image is generated (might take a VERY long time), do the following:
+
+1. Copy the `rpi-test-image-raspberrypi3-64.rootfs.wic.bmap` and `rpi-test-image-raspberrypi3-64.rootfs.wic.bz2` files on `~/my-build/tmp/deploy/images/raspberrypi3-64` to your host machine
+2. Flash them to your RPi SD Card using `bmaptool copy rpi-test-image-raspberrypi3-64.rootfs-20260602185621.wic.bz2 /dev/sdX` (for your desired sd* device)
+
+And in theory your RPi should boot into OcarinaOS!
