@@ -1,0 +1,17 @@
+This is a guide on how to create your own image of Ocarina OS from scratch! In theory, if I did everything correctly, you can just download an image from the releases, buuuut in case _I_ forget how to create them, I made this guide!
+
+# Chapter 1: Initializer Build Server Docker Container
+I got most of these steps from [this site](https://xilinx-wiki.atlassian.net/wiki/spaces/A/pages/2823422188/Building+Yocto+Images+using+a+Docker+Container)!
+
+1. Ensure you have Docker working on your machine.
+2. `cd` to `ocarina-os`
+3. Run `docker build -t yoctocontainer .` to build the Yocto Builder container
+4. Run `sudo sh ./run-container.sh`
+
+At this stage, you should be within `build@buildserver`.
+
+5. To be able to build your image, make sure you've cloned the necessary repos by running `set-up-yocto-files.sh`. Check the Dockerfile for the sudo password
+
+Now some of the steps came from [this site](https://medium.com/@boussettaachraf26/set-up-yocto-for-raspberry-pi-31b4a1ec4b10).
+
+6. 
