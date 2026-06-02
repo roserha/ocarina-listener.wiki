@@ -10,6 +10,34 @@ I got most of these steps from [this site](https://xilinx-wiki.atlassian.net/wik
 
 At this stage, you should be within `build@buildserver`. Now some of the steps came from [this site](https://medium.com/@boussettaachraf26/set-up-yocto-for-raspberry-pi-31b4a1ec4b10).
 
-5. To be able to build your image, make sure you've cloned the necessary repos by running `set-up-yocto-files.sh`. Check the Dockerfile for the sudo password. It should automatically run `bitbake rpi-test-image` inside of it.
-6. After the image builds, copy `~/my-build/tmp/deploy/images/raspberrypi3-64/rpi-test-image-raspberrypi3-64.rootfs.wic.bz2` out of the container and run `bunzip2` on it.
-7. From here, you should have an OS image similar to the one listed in the Releases that you can just burn into an RPi's SD card!
+# Chapter 2: Prepare BitBake and Poky Servers
+
+1. To be able to build your image, make sure you've cloned the necessary repos by running `set-up-yocto-files.sh`. Check the Dockerfile for the sudo password.
+2. To set up the correct source, run `source poky/oe-init-build-env ~/my-build`.
+3. Copy the following to `~/my-build/conf/local.conf`:
+
+```
+MACHINE = "raspberrypi3-64"
+LICENSE_FLAGS_ACCEPTED = "synaptics-killswitch"
+EXTRA_IMAGE_FEATURES = "ssh-server-dropbear allow-empty-password empty-root-password allow-root-login"
+IMAGE_INSTALL += " net-tools"
+```
+
+This says that we are building the image for the Raspberry Pi, accepts required licenses, allows for SSH with an empty root password, and adds `net-tools` to it.
+
+4. Copy the following to `~/my-build/conf/bblayers.conf`:
+
+```
+BBLAYERS ?= " \
+  /home/build/work/poky/meta \
+  /home/build/work/poky/meta-poky \
+  /home/build/work/poky/meta-yocto-bsp \
+  /home/build/work/meta-raspberrypi \
+  /home/build/work/meta-openembedded/meta-oe \
+  /home/build/work/meta-openembedded/meta-python \
+"
+```
+
+This just adds the layers to `BBLAYERS` for BitBake.
+
+5. When everything is done, run `bitbake rpi-test-image`.
