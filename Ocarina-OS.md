@@ -10,5 +10,4 @@ I got most of these steps from [this site](https://xilinx-wiki.atlassian.net/wik
 
 At this stage, you should be within `build@buildserver`. Now some of the steps came from [this site](https://medium.com/@boussettaachraf26/set-up-yocto-for-raspberry-pi-31b4a1ec4b10).
 
-5. To be able to build your image, make sure you've cloned the necessary repos by running `set-up-yocto-files.sh`. Check the Dockerfile for the sudo password
-6. Run `bitbake rpi-basic-image`
+5. To be able to build your image, make sure you've cloned the necessary repos by running `set-up-yocto-files.sh`. Check the Dockerfile for the sudo password. It should automatically run `bitbake rpi-test-image` inside of it.
