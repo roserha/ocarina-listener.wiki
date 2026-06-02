@@ -21,9 +21,12 @@ MACHINE = "raspberrypi3-64"
 LICENSE_FLAGS_ACCEPTED = "synaptics-killswitch"
 EXTRA_IMAGE_FEATURES = "ssh-server-dropbear allow-empty-password empty-root-password allow-root-login"
 IMAGE_INSTALL += " net-tools"
+
+DL_DIR ?= "/home/build/data/downloads"
+SSTATE_DIR ?= "/home/build/data/sstate-cache"
 ```
 
-This says that we are building the image for the Raspberry Pi, accepts required licenses, allows for SSH with an empty root password, and adds `net-tools` to it.
+This says that we are building the image for the Raspberry Pi, accepts required licenses, allows for SSH with an empty root password, and adds `net-tools` to it. In addition, this adds cached data to the persistent volume for the container.
 
 4. Copy the following to `~/my-build/conf/bblayers.conf`:
 
