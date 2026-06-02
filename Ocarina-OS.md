@@ -45,7 +45,7 @@ BBLAYERS ?= " \
 
 This just adds the layers to `BBLAYERS` for BitBake.
 
-5. When everything is done, run `bitbake rpi-test-image`.
+5. When everything is done, run `bitbake rpi-test-image`. (If running again, don't forget to `bitbake rpi-test-image -c clean`!)
 
 # Chapter 3: Burning into SD Card
 
