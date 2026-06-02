@@ -17,6 +17,7 @@ At this stage, you should be within `build@buildserver`. Now some of the steps c
 3. Copy the following to `~/my-build/conf/local.conf`:
 
 ```
+# This should be written on ocarinaos.local.conf. Mentioning here for redundancy.
 MACHINE = "raspberrypi3-64"
 LICENSE_FLAGS_ACCEPTED = "synaptics-killswitch"
 EXTRA_IMAGE_FEATURES = "ssh-server-dropbear allow-empty-password empty-root-password allow-root-login"
@@ -31,6 +32,7 @@ This says that we are building the image for the Raspberry Pi, accepts required 
 4. Copy the following to `~/my-build/conf/bblayers.conf`:
 
 ```
+# This should be written on ocarinaos.bblayers.conf. Mentioning here for redundancy.
 BBLAYERS ?= " \
   /home/build/work/poky/meta \
   /home/build/work/poky/meta-poky \
