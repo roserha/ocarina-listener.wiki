@@ -25,6 +25,10 @@ IMAGE_INSTALL += " net-tools"
 
 DL_DIR ?= "/home/build/data/downloads"
 SSTATE_DIR ?= "/home/build/data/sstate-cache"
+INIT_MANAGER = "sysvinit"
+IMAGE_INSTALL:append = " sysvinit sysvinit-inittab sysvinit-pidof busybox"
+ENABLE_UART = "1"
+RPI_EXTRA_CONFIG = "dtoverlay=disable-bt"
 ```
 
 This says that we are building the image for the Raspberry Pi, accepts required licenses, allows for SSH with an empty root password, and adds `net-tools` to it. In addition, this adds cached data to the persistent volume for the container.
