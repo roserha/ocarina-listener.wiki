@@ -18,7 +18,7 @@ At this stage, you should be within `build@buildserver`. Now some of the steps c
 
 ```
 # This should be written on ocarinaos.local.conf. Mentioning here for redundancy.
-MACHINE = "raspberrypi3-64"
+MACHINE = "raspberrypi0-2w-64"
 LICENSE_FLAGS_ACCEPTED = "synaptics-killswitch"
 EXTRA_IMAGE_FEATURES = "ssh-server-dropbear allow-empty-password empty-root-password allow-root-login"
 IMAGE_INSTALL += " net-tools"
@@ -34,6 +34,7 @@ IMAGE_FEATURES:remove = "splash"
 RPI_EXTRA_CONFIG:append = '\ndtoverlay=googlevoicehat-soundcard\ndtparam=i2c_arm=on'
 SERIAL_CONSOLES = "115200;ttyAMA0"
 MACHINE_FEATURES:append = " i2c"
+RPI_KERNEL_DEVICETREE_OVERLAYS:append = " overlays/googlevoicehat-soundcard.dtbo"
 ```
 
 This says that we are building the image for the Raspberry Pi, accepts required licenses, allows for SSH with an empty root password, and adds `net-tools` to it. In addition, this adds cached data to the persistent volume for the container.
