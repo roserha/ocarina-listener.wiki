@@ -26,9 +26,14 @@ IMAGE_INSTALL += " net-tools"
 DL_DIR ?= "/home/build/data/downloads"
 SSTATE_DIR ?= "/home/build/data/sstate-cache"
 INIT_MANAGER = "sysvinit"
-IMAGE_INSTALL:append = " sysvinit sysvinit-inittab sysvinit-pidof busybox"
+IMAGE_INSTALL:append = " sysvinit sysvinit-inittab sysvinit-pidof busybox base-files dhcpcd alsa-lib alsa-utils i2c-tools ocarina-listener"
 ENABLE_UART = "1"
 RPI_EXTRA_CONFIG = "dtoverlay=disable-bt"
+CMDLINE:append = " console=serial0,115200 rw"
+IMAGE_FEATURES:remove = "splash"
+RPI_EXTRA_CONFIG:append = '\ndtoverlay=googlevoicehat-soundcard\ndtparam=i2c_arm=on'
+SERIAL_CONSOLES = "115200;ttyAMA0"
+MACHINE_FEATURES:append = " i2c"
 ```
 
 This says that we are building the image for the Raspberry Pi, accepts required licenses, allows for SSH with an empty root password, and adds `net-tools` to it. In addition, this adds cached data to the persistent volume for the container.
@@ -44,18 +49,19 @@ BBLAYERS ?= " \
   /home/build/work/meta-raspberrypi \
   /home/build/work/meta-openembedded/meta-oe \
   /home/build/work/meta-openembedded/meta-python \
+  /home/build/work/meta-ocarina \
 "
 ```
 
 This just adds the layers to `BBLAYERS` for BitBake.
 
-5. When everything is done, run `bitbake rpi-test-image`. (If running again, don't forget to `bitbake rpi-test-image -c clean`!)
+5. When everything is done, run `bitbake core-image-base`. (If running again, don't forget to `bitbake core-image-base -c cleanall`!)
 
 # Chapter 3: Burning into SD Card
 
 After the image is generated (might take a VERY long time), do the following:
 
-1. Copy the `rpi-test-image-raspberrypi3-64.rootfs.wic.bmap` and `rpi-test-image-raspberrypi3-64.rootfs.wic.bz2` files on `~/my-build/tmp/deploy/images/raspberrypi3-64` to your host machine
-2. Flash them to your RPi SD Card using `bmaptool copy rpi-test-image-raspberrypi3-64.rootfs-20260602185621.wic.bz2 /dev/sdX` (for your desired sd* device)
+1. Copy the `core-image-base-raspberrypi3-64.rootfs.wic.bmap` and `core-image-base-raspberrypi3-64.rootfs.wic.bz2` files on `~/my-build/tmp/deploy/images/raspberrypi3-64` to your host machine
+2. Flash them to your RPi SD Card using `bmaptool copy core-image-base-raspberrypi3-64.rootfs-*.wic.bz2 /dev/sdX` (for your desired sd* device and timestamp)
 
 And in theory your RPi should boot into OcarinaOS!
