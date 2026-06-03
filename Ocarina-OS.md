@@ -28,12 +28,12 @@ SSTATE_DIR ?= "/home/build/data/sstate-cache"
 INIT_MANAGER = "sysvinit"
 IMAGE_INSTALL:append = " sysvinit sysvinit-inittab sysvinit-pidof busybox base-files dhcpcd alsa-lib alsa-utils i2c-tools ocarina-listener"
 ENABLE_UART = "1"
-RPI_EXTRA_CONFIG = "dtoverlay=disable-bt"
+RPI_EXTRA_CONFIG:append = "\ndtoverlay=disable-bt\ndtparam=i2s=on\ndtparam=audio=off\ndtoverlay=googlevoicehat-soundcard\ndtparam=i2c_arm=on"
 CMDLINE:append = " console=serial0,115200 rw"
 IMAGE_FEATURES:remove = "splash"
-RPI_EXTRA_CONFIG:append = '\ndtoverlay=googlevoicehat-soundcard\ndtparam=i2c_arm=on'
 SERIAL_CONSOLES = "115200;ttyAMA0"
 MACHINE_FEATURES:append = " i2c"
+hostname:pn-base-files = "ocarinaos"
 RPI_KERNEL_DEVICETREE_OVERLAYS:append = " overlays/googlevoicehat-soundcard.dtbo"
 ```
 
