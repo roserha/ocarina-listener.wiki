@@ -22,6 +22,6 @@ At this stage, you should be within `build@buildserver`. Now some of the steps c
 After the image is generated (might take a VERY long time), do the following:
 
 1. Run `sh ~/work/export-image.sh` to copy the built images to your host machine (they'll show up on `~/work`, which is mapped to `ocarina-listener/ocarina-os` here in the repo structure.
-2. Flash them to your RPi SD Card using `bmaptool copy core-image-base-raspberrypi3-64.rootfs-*.wic.bz2 /dev/sdX` (for your desired sd* device and timestamp). In theory other tools could work but bmaptool was the one that worked best for me.
+2. Flash them to your RPi SD Card using `bmaptool copy core-image-base-raspberrypi0-2w-64.rootfs-*.wic.bz2 /dev/sdX` (for your desired sd* device and timestamp). In theory other tools could work but bmaptool was the one that worked best for me.
 
 And in theory your RPi should boot into OcarinaOS as soon as you plug your SD Card in!!
