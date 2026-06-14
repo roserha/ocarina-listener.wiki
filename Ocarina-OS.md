@@ -13,7 +13,7 @@ At this stage, you should be within `build@buildserver`. Now some of the steps c
 # Chapter 2: Prepare BitBake and Poky Servers
 
 1. To be able to build your image, make sure you've cloned the necessary repos by running `set-up-yocto-repos.sh` inside of `work`. Check the Dockerfile for the sudo password.
-2. To set up the correct source, run `source poky/oe-init-build-env ~/my-build`.
+2. To set up the correct source, run `source ~/work/poky/oe-init-build-env ~/my-build`.
 3. After that, run `sh ~/work/set-up-yocto-files.sh` to copy the appropriate `local.conf` and `bblayers.conf` to your build directory.
 4. When everything is done, run `bitbake core-image-base`. (If running again, don't forget to `bitbake core-image-base -c cleanall`!)
 
