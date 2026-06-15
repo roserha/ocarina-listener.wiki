@@ -1,6 +1,4 @@
-# REQ_TRACK
-
-## Audio and Notes
+# Audio and Notes
 | ID | Status | Notes |
 |----|--------|-------|
 | A1 | Met | Notes labeled as e.g. "D4" using CDEFGAB + octave |
@@ -11,7 +9,7 @@
 | A6 | Met | Silence resets last_note, preventing duplicate continuous entries |
 | A7 | Partially Addressed | 16-segment display renders an asterisk to notify the user it is currently listening, needs fixes |
 
-## Songs
+# Songs
 | ID | Status | Notes |
 |----|--------|-------|
 | S1 | Met | songbook.json exists and is loaded at startup |
@@ -20,7 +18,7 @@
 | S4 | Met | Song title is pushed to notekeeper on recognition |
 | S5 | Not Addressed | No audio playback implemented; no audio data in songbook |
 
-## Performance, Device & Project
+# Performance, Device & Project
 | ID | Status | Notes |
 |----|--------|-------|
 | P1 | Not Addressed | Not benchmarked on RPi Zero 2W |
@@ -28,7 +26,7 @@
 | P3 | Met | OcarinaOS image installs the program as a on-boot service |
 | P4 | Met | OcarinaOS is produced via BitBake |
 
-## OcarinaOS
+# OcarinaOS
 | ID | Status | Notes |
 |----|--------|-------|
 | O1 | Met | OS successfuly boots on RPi Zero 2W and 3B+ |
@@ -37,9 +35,7 @@
 | O4 | Met | OS loads all modules before allowing for log-in and initializing the program service |
 | O5 | Not Addressed | No desktop environment implemented as of yet. |
 
-## Display
+# Display
 | ID | Status | Notes |
 |----|--------|-------|
-| D1 | Partially Met | 16-segment display currently displays the four most recently played notes and signals whether it is listening, but not when a song is played |
-| D2 | Not Addressed | Depends on D1 |
-| D3 | Not Addressed | Depends on D1 |
+| (TO BE FILLED UPON DEFINITION OF REQUIREMENTS) |
