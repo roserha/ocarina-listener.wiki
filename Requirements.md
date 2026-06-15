@@ -17,12 +17,17 @@ This is where the requirements are more organizedly laid out to aid in facilitat
 * **S5** - when a song is recognized by the notekeeper, an audio snipped of said song shall be played, dependent on if that information is included for the recognized song within the songbook
 
 # PERFORMANCE, DEVICE & PROJECT
-* **P1** - program shall not take more than 100ms to have a single note sample for the notekeeper when being ran on a raspberry pi zero 2w
+* **P1** - program shall not take more than 100ms to have a single note sample for the notekeeper when being ran on the chosen device
 * **P2** - external variables and songbook songs must be loaded before the program readies its execution, as to not bog down processing time during main functionalities
 * **P3** - project must be able to have a service installed on its host machine where the program automatically starts on boot
 * **P4** - project must be able to generate an os image where the service, program and i2c microphone firmware configurations are already installed
 
+# OCARINAOS
+* **O1** - operating system shall be able to be bootable in the chosen device
+* **O2** - operating system shall be identifiable as itself, with no references to the utilized base distros
+* **O3** - user must be able to log in either through serial communication or secure shell
+* **O4** - operating system must be able to properly initialize itself and all its modules such that, upon boot finalization, the program is ready to be executed by its service
+* **O5** - operating system shall be able to boot into a graphical kiosk mode and show a chromium window with the new graphical user interface
+
 # DISPLAY
-* **D1** - program must display on the 16 segment display the 4 most recent notes on the top row, alongside a signalizer for current state, and the most recent song name on the bottom. 
-* **D2** - if no song was played, display "Ocarina🎵Listener" instead of a song title. 
-* **D3** - if less than three notes were played, still keep signalizer on columns 14-16.
+(Section to be changed and expanded upon successful implementation of Kiosk Mode in OcarinaOS)
