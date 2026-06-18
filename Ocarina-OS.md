@@ -11,6 +11,8 @@ sudo systemctl restart jenkins
 
 Using this and the Jenkinsfile in the repository should be enough to run automatic builds after setting it up with the current repository! :) All the Docker things got abstracted away in it too!
 
+I'm also using the AnsiColor and Build Name and Description Setter plugins besides the regular default ones!
+
 # Manual Building
 
 This is a guide on how to create your own image of Ocarina OS from scratch! In theory, if I did everything correctly, you can just download an image from the releases, buuuut in case _I_ forget how to create them, I made this guide!
