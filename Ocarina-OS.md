@@ -5,9 +5,7 @@ To make my life WAY easier, I automated all the below steps in Jenkins! To do th
 ```
 sudo usermod -aG docker disk jenkins
 echo "jenkins ALL=(ALL) NOPASSWD: /usr/bin/bmaptool, /usr/bin/umount, /usr/bin/docker" | sudo tee /etc/sudoers.d/jenkins
-sudo ln -s ~/.cargo/bin/cross /usr/local/bin/cross
-sudo ln -s ~/.cargo/bin/cargo /usr/local/bin/cargo
-sudo ln -s ~/.cargo/bin/rustc /usr/local/bin/rustc
+sudo ln -s ~/.cargo/bin/* /usr/local/bin/
 sudo systemctl restart jenkins
 ```
 
