@@ -1,6 +1,23 @@
+# Jenkins Building
+
+To make my life WAY easier, I automated all the below steps in Jenkins! To do this, however, you need to do the following for the Jenkins user:
+
+```
+sudo usermod -aG docker disk jenkins
+echo "jenkins ALL=(ALL) NOPASSWD: /usr/bin/bmaptool, /usr/bin/umount, /usr/bin/docker" | sudo tee /etc/sudoers.d/jenkins
+sudo ln -s ~/.cargo/bin/cross /usr/local/bin/cross
+sudo ln -s ~/.cargo/bin/cargo /usr/local/bin/cargo
+sudo ln -s ~/.cargo/bin/rustc /usr/local/bin/rustc
+sudo systemctl restart jenkins
+```
+
+Using this and the Jenkinsfile in the repository should be enough to run automatic builds after setting it up with the current repository! :) All the Docker things got abstracted away in it too!
+
+# Manual Building
+
 This is a guide on how to create your own image of Ocarina OS from scratch! In theory, if I did everything correctly, you can just download an image from the releases, buuuut in case _I_ forget how to create them, I made this guide!
 
-# Chapter 1: Initializer Build Server Docker Container
+## Chapter 1: Initializer Build Server Docker Container
 I got most of these steps from [this site](https://xilinx-wiki.atlassian.net/wiki/spaces/A/pages/2823422188/Building+Yocto+Images+using+a+Docker+Container)!
 
 1. Ensure you have Docker working on your machine.
@@ -10,14 +27,14 @@ I got most of these steps from [this site](https://xilinx-wiki.atlassian.net/wik
 
 At this stage, you should be within `build@buildserver`. Now some of the steps came from [this site](https://medium.com/@boussettaachraf26/set-up-yocto-for-raspberry-pi-31b4a1ec4b10).
 
-# Chapter 2: Prepare BitBake and Poky Servers
+## Chapter 2: Prepare BitBake and Poky Servers
 
 1. To be able to build your image, make sure you've cloned the necessary repos by running `set-up-yocto-repos.sh` inside of `work`. Check the Dockerfile for the sudo password.
 2. To set up the correct source, run `source ~/work/poky/oe-init-build-env ~/my-build`.
 3. After that, run `sh ~/work/set-up-yocto-files.sh` to copy the appropriate `local.conf` and `bblayers.conf` to your build directory.
 4. When everything is done, run `bitbake core-image-base`. (If running again, don't forget to `bitbake core-image-base -c cleanall`!)
 
-# Chapter 3: Burning into SD Card
+## Chapter 3: Burning into SD Card
 
 After the image is generated (might take a VERY long time), do the following:
 
