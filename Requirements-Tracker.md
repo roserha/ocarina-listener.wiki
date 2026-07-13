@@ -1,13 +1,13 @@
 # Audio and Notes
 | ID | Status | Notes |
 |----|--------|-------|
-| A1 | Met | Notes labeled as e.g. "D4" using CDEFGAB + octave |
+| A1 | Met | Notes labeled as e.g. "D4" using CDEFGAB + octave inside of eighth note in GUI |
 | A2 | Met | Notekeeper successfully stores 12 notes and pops the front (oldest) one |
 | A3 | Met | Mode over 30 samples, majority-non-silence check in place |
 | A4 | Not Addressed | Volume threshold and sample count are hardcoded; no settings JSON exists |
 | A5 | Met | Notes only added when interpretation detects a change from last note |
 | A6 | Met | Silence resets last_note, preventing duplicate continuous entries |
-| A7 | Partially Addressed | 16-segment display renders an asterisk to notify the user it is currently listening, needs fixes |
+| A7 | Met | A quarter-note rest symbol is displayed when listening |
 
 # Songs
 | ID | Status | Notes |
@@ -21,21 +21,28 @@
 # Performance, Device & Project
 | ID | Status | Notes |
 |----|--------|-------|
-| P1 | Not Addressed | Not benchmarked on RPi Zero 2W |
+| P1 | Not Addressed | Not benchmarked on RPi 3B+ |
 | P2 | Partially Met | Songbook pre-loaded; blocked on A4 (settings JSON not yet implemented) |
 | P3 | Met | OcarinaOS image installs the program as a on-boot service |
-| P4 | Met | OcarinaOS is produced via BitBake |
+| P4 | Met | OcarinaOS is produced via BitBake and Jenkins with Ocarina Listener and OcarinaGUI prepackaged |
 
 # OcarinaOS
 | ID | Status | Notes |
 |----|--------|-------|
-| O1 | Met | OS successfuly boots on RPi Zero 2W and 3B+ |
+| O1 | Met | OS successfuly boots on RPi Zero 3B+ |
 | O2 | Met | System issue, motd and distro info successfully overriden |
 | O3 | Met | User is able to interface with the OS via serial, and system properly initializes the SSH server |
 | O4 | Met | OS loads all modules before allowing for log-in and initializing the program service |
-| O5 | Not Addressed | No desktop environment implemented as of yet. |
+| O5 | Met | Kiosk mode successfully implemented and displaying OcarinaGUI |
+| O6 | Met | OS boot timed manually to around 24 seconds |
 
 # Display
 | ID | Status | Notes |
 |----|--------|-------|
-| (TO BE FILLED UPON DEFINITION OF REQUIREMENTS) |
+| D1 | Met | Played notes are displayed as colored eighth notes with their pitch and octave, listening state displayed as a quarter pause |
+| D2 | Met | Each note has its own pitch, octave, and color displayed. |
+| D3 | Met | Touch screen gets successfully binded to device, and OcarinaGUI responds to touch inputs wherever required. |
+| D4 | Partially Met | Settings and info menus created, but lack full implementations |
+| D5 | Partially Met | IP currently queried, but not most recent versions. |
+| D6 | Not Met | No settings menu functionality is yet implemented. |
+| D7 | Not Met | See above. |
