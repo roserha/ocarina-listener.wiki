@@ -27,7 +27,14 @@ This is where the requirements are more organizedly laid out to aid in facilitat
 * **O2** - operating system shall be identifiable as itself, with no references to the utilized base distros
 * **O3** - user must be able to log in either through serial communication or secure shell
 * **O4** - operating system must be able to properly initialize itself and all its modules such that, upon boot finalization, the program is ready to be executed by its service
-* **O5** - operating system shall be able to boot into a graphical kiosk mode and show a chromium window with the new graphical user interface
+* **O5** - operating system shall be able to boot into a graphical kiosk mode and show a window with the new graphical user interface
+* **O6** - boot time shall not exceed 30 seconds
 
 # DISPLAY
-(Section to be changed and expanded upon successful implementation of Kiosk Mode in OcarinaOS)
+* **D1** - user must be able to visualize all necessary information, such as past notes played and current listening state
+* **D2** - played/past notes must be able to be distinguished by having them be clearly labeled
+* **D3** - user must be able to interact with the graphical user interface (gui) by utilizing the touch screen
+* **D4** - gui must have an information and settings panel to display additional information
+* **D5** - information panel must contain current ip address and versions of installed software (os, gui and listener)
+* **D6** - setings menu must have the ability to control system volume, display brightness, listener fine-tuning parameters (that are applied the next boot) and wifi connectivity
+* **D7** - on the settings menu, there shall be a simple circle colored either red or green that quickly displays if there is a wifi connection or not
