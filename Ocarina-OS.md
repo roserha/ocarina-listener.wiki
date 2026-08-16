@@ -36,6 +36,8 @@ At this stage, you should be within `build@buildserver`. Now some of the steps c
 3. After that, run `sh ~/work/set-up-yocto-files.sh` to copy the appropriate `local.conf` and `bblayers.conf` to your build directory.
 4. When everything is done, run `bitbake core-image-base`. (If running again, don't forget to `bitbake core-image-base -c cleanall`!)
 
+> If for some reason some steps are broken, check the Jenkinsfile and `ci-build.sh` for all the steps that the CI pipeline uses to build the OS! :)
+
 ## Chapter 3: Burning into SD Card
 
 After the image is generated (might take a VERY long time), do the following:
