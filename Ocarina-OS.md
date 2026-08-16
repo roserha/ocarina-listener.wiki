@@ -8,6 +8,7 @@ echo "jenkins ALL=(ALL) NOPASSWD: /usr/bin/bmaptool, /usr/bin/umount, /usr/bin/d
 sudo ln -s ~/.cargo/bin/* /usr/local/bin/
 chmod o+x /home/$USER
 sudo systemctl restart jenkins
+sudo usermod -aG jenkins $USER
 ```
 
 Using this and the Jenkinsfile in the repository should be enough to run automatic builds after setting it up with the current repository! :) All the Docker things got abstracted away in it too!
