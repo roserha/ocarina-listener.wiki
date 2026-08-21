@@ -29,7 +29,7 @@
 # OcarinaOS
 | ID | Status | Notes |
 |----|--------|-------|
-| O1 | Met | OS successfuly boots on RPi Zero 3B+ in between 20 and 24 seconds based on testing. |
+| O1 | Met | OS successfuly boots on RPi 3B+ in between 20 and 24 seconds based on testing. |
 | O2 | Met | System issue, motd and distro info successfully overriden |
 | O3 | Met | User is able to interface with the OS via serial, and system properly initializes the SSH server |
 | O4 | Met | OS loads all modules before allowing for log-in and initializing the program service |
